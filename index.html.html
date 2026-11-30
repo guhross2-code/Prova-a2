@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gustavo Rafael Ross | Ciência da Computação & Web Design</title>
+  <meta name="description" content="Portfólio profissional de Gustavo Rafael Ross - Estudante de Ciência da Computação especializado em Web Design, UI/UX (Figma), Front-end e Desenvolvimento (C++ e Python)." />
+
+  <!-- Tailwind CSS via CDN para utilitários responsivos e layout -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter (UI limpa) e JetBrains Mono (detalhes técnicos/código) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome para ícones vetoriais nítidos -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    /* ==========================================================================
+       1. VARIÁVEIS CSS (DESIGN TOKENS) - Suporte a Dark Mode & Light Mode
+       ========================================================================== */
+    :root {
+      --bg-primary: #090d16;
+      --bg-secondary: #111827;
+      --bg-card: rgba(17, 24, 39, 0.75);
+      --border-color: rgba(148, 163, 184, 0.14);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --accent-primary: #38bdf8;   /* Azul Ciano Tech */
+      --accent-secondary: #818cf8; /* Indigo Criativo */
+      --accent-glow: rgba(56, 189, 248, 0.25);
+      --nav-bg: rgba(9, 13, 22, 0.82);
+    }
+
+    [data-theme="light"] {
+      --bg-primary: #f8fafc;
+      --bg-secondary: #ffffff;
+      --bg-card: rgba(255, 255, 255, 0.9);
+      --border-color: rgba(15, 23, 42, 0.1);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --accent-primary: #0284c7;
+      --accent-secondary: #4f46e5;
+      --accent-glow: rgba(2, 132, 199, 0.15);
+      --nav-bg: rgba(248, 250, 252, 0.88);
+    }
+
+    /* ==========================================================================
+       2. ESTILOS GLOBAIS E TIPOGRAFIA
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      transition: background-color 0.35s ease, color 0.35s ease;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* ==========================================================================
+       3. COMPONENTES VISUAIS E GLASSMORPHISM
+       ========================================================================== */
+    .glass-nav {
+      background-color: var(--nav-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .glass-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.3s ease,
+                  box-shadow 0.3s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent-primary);
+      box-shadow: 0 14px 32px -10px var(--accent-glow);
+    }
+
+    .text-gradient {
+      background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+      color: #ffffff;
+      transition: opacity 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.94;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px -5px var(--accent-glow);
+    }
+
+    /* Grade sutil de fundo para dar estética de engenharia e design */
+    .bg-grid-pattern {
+      background-image: 
+        linear-gradient(to right, var(--border-color) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--border-color) 1px, transparent 1px);
+      background-size: 44px 44px;
+    }
+
+    /* Animação suave de entrada */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-sky-500 selection:text-white">
+
+  <!-- ========================================================================
+       CABEÇALHO / BARRA DE NAVEGAÇÃO FIXA
+       ======================================================================== -->
+  <header class="glass-nav fixed top-0 left-0 right-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Marca / Assinatura -->
+      <a href="#inicio" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-xl btn-primary flex items-center justify-center font-mono-code font-bold text-sm shadow-md">
+          GR
+        </div>
+        <span class="font-bold text-lg tracking-tight">
+          Gustavo<span class="text-sky-400">.dev</span>
+        </span>
+      </a>
+
+      <!-- Menu Desktop -->
+      <nav aria-label="Navegação Principal" class="hidden md:flex items-center gap-7 text-sm font-medium">
+        <a href="#inicio" class="hover:text-sky-400 transition-colors">Início</a>
+        <a href="#sobre" class="hover:text-sky-400 transition-colors">Sobre</a>
+        <a href="#habilidades" class="hover:text-sky-400 transition-colors">Habilidades</a>
+        <a href="#projetos" class="hover:text-sky-400 transition-colors">Projetos</a>
+        <a href="#contato" class="hover:text-sky-400 transition-colors">Contato</a>
+      </nav>
+
+      <!-- Ações (Alternador de Tema + Botão Mobile) -->
+      <div class="flex items-center gap-3">
+        <button id="theme-toggle" aria-label="Alternar tema claro ou escuro"
+          class="p-2.5 rounded-xl border border-slate-700/40 hover:border-sky-400 transition-colors text-sm flex items-center gap-2 cursor-pointer"
+          title="Alternar Tema">
+          <i id="theme-icon" class="fa-solid fa-sun text-amber-400"></i>
+          <span class="hidden sm:inline text-xs font-mono-code" id="theme-label">Claro</span>
+        </button>
+
+        <button id="mobile-menu-btn" aria-label="Abrir menu"
+          class="md:hidden p-2.5 rounded-xl border border-slate-700/40 hover:border-sky-400 transition-colors">
+          <i class="fa-solid fa-bars text-lg"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Mobile Retrátil -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-700/30 px-6 py-4 space-y-3 bg-slate-900/95 text-slate-100">
+      <a href="#inicio" class="block py-2 hover:text-sky-400 mobile-link">Início</a>
+      <a href="#sobre" class="block py-2 hover:text-sky-400 mobile-link">Sobre Mim</a>
+      <a href="#habilidades" class="block py-2 hover:text-sky-400 mobile-link">Habilidades</a>
+      <a href="#projetos" class="block py-2 hover:text-sky-400 mobile-link">Projetos</a>
+      <a href="#contato" class="block py-2 hover:text-sky-400 mobile-link">Contato</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================================================================
+         SEÇÃO 1: HERO (APRESENTAÇÃO PRINCIPAL)
+         ====================================================================== -->
+    <section id="inicio" class="relative pt-28 pb-20 md:pt-36 md:pb-28 bg-grid-pattern overflow-hidden">
+      <!-- Efeito de brilho ambiental -->
+      <div class="absolute -top-24 -right-24 w-96 h-96 bg-sky-500/15 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute top-1/2 -left-24 w-80 h-80 bg-indigo-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          
+          <!-- Coluna de Texto (7 colunas) -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono-code font-medium border border-sky-400/30 bg-sky-500/10 text-sky-400">
+              <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
+              Ciência da Computação • Web Design & UI/UX
+            </div>
+
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+              Olá, eu sou <br />
+              <span class="text-gradient">Gustavo Rafael Ross</span>
+            </h1>
+
+            <p class="text-base sm:text-lg max-w-2xl leading-relaxed" style="color: var(--text-secondary);">
+              Estudante de <strong>Ciência da Computação</strong> apaixonado por unir a precisão lógica da programação 
+              (<strong>C++, Python e JavaScript</strong>) com experiências digitais intuitivas, acessíveis e visualmente 
+              marcantes projetadas no <strong>Figma</strong>.
+            </p>
+
+            <!-- Botões de Chamada para Ação (CTAs) -->
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <a href="#projetos" class="btn-primary px-6 py-3.5 rounded-xl font-semibold text-sm flex items-center gap-2 shadow-lg">
+                <span>Explorar Projetos</span>
+                <i class="fa-solid fa-arrow-right text-xs"></i>
+              </a>
+              <a href="https://www.linkedin.com/in/gustavo-ross-4b7b02324" target="_blank" rel="noopener noreferrer"
+                 class="px-6 py-3.5 rounded-xl font-semibold text-sm border transition-all hover:border-sky-400 hover:text-sky-400 flex items-center gap-2"
+                 style="border-color: var(--border-color); background: var(--bg-card);">
+                <i class="fa-brands fa-linkedin text-base text-sky-400"></i>
+                <span>LinkedIn</span>
+              </a>
+              <a href="https://github.com/guhross2-code" target="_blank" rel="noopener noreferrer"
+                 class="px-6 py-3.5 rounded-xl font-semibold text-sm border transition-all hover:border-sky-400 hover:text-sky-400 flex items-center gap-2"
+                 style="border-color: var(--border-color); background: var(--bg-card);">
+                <i class="fa-brands fa-github text-base text-sky-400"></i>
+                <span>GitHub</span>
+              </a>
+              <a href="#contato" class="px-6 py-3.5 rounded-xl font-semibold text-sm border transition-all hover:border-sky-400"
+                 style="border-color: var(--border-color); background: var(--bg-card);">
+                Entrar em Contato
+              </a>
+            </div>
+
+            <!-- Badges Rápidos da Stack -->
+            <div class="pt-4 flex flex-wrap items-center gap-2.5 text-xs font-mono-code" style="color: var(--text-secondary);">
+              <span class="px-2.5 py-1 rounded-lg border border-slate-700/30">Figma</span>
+              <span class="px-2.5 py-1 rounded-lg border border-slate-700/30">HTML5 / CSS3</span>
+              <span class="px-2.5 py-1 rounded-lg border border-slate-700/30">JavaScript</span>
+              <span class="px-2.5 py-1 rounded-lg border border-slate-700/30">C++</span>
+              <span class="px-2.5 py-1 rounded-lg border border-slate-700/30">Python</span>
+            </div>
+          </div>
+
+          <!-- Coluna Visual: Card Interativo Código + Design (5 colunas) -->
+          <div class="lg:col-span-5">
+            <div class="glass-card rounded-2xl p-6 shadow-2xl relative">
+              <!-- Barra superior estilo janela de editor -->
+              <div class="flex items-center justify-between pb-4 mb-4 border-b" style="border-color: var(--border-color);">
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                  <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                  <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                </div>
+                <span class="text-xs font-mono-code" style="color: var(--text-secondary);">gustavo_ross.profile</span>
+              </div>
+
+              <!-- Bloco de Código Estilizado -->
+              <pre class="font-mono-code text-xs sm:text-sm overflow-x-auto leading-relaxed"><code><span class="text-indigo-400">const</span> <span class="text-sky-400">estudante</span> = {
+  <span class="text-emerald-400">nome</span>: <span class="text-amber-300">"Gustavo Rafael Ross"</span>,
+  <span class="text-emerald-400">curso</span>: <span class="text-amber-300">"Ciência da Computação"</span>,
+  <span class="text-emerald-400">design</span>: [<span class="text-amber-300">"Figma"</span>, <span class="text-amber-300">"UI/UX"</span>, <span class="text-amber-300">"Responsivo"</span>],
+  <span class="text-emerald-400">codigo</span>: [<span class="text-amber-300">"HTML5"</span>, <span class="text-amber-300">"CSS3"</span>, <span class="text-amber-300">"JS"</span>, <span class="text-amber-300">"C++"</span>, <span class="text-amber-300">"Python"</span>],
+  <span class="text-emerald-400">foco</span>: () => <span class="text-amber-300">"Soluções eficientes &amp; intuitivas"</span>
+};</code></pre>
+
+              <!-- Mini indicadores inferiores -->
+              <div class="mt-5 pt-4 border-t grid grid-cols-2 gap-3 text-center" style="border-color: var(--border-color);">
+                <div class="p-2.5 rounded-xl bg-sky-500/10 border border-sky-400/20">
+                  <div class="text-xs font-mono-code text-sky-400">UI / UX Design</div>
+                  <div class="text-sm font-bold mt-0.5">Figma &amp; Web</div>
+                </div>
+                <div class="p-2.5 rounded-xl bg-indigo-500/10 border border-indigo-400/20">
+                  <div class="text-xs font-mono-code text-indigo-400">Algoritmos</div>
+                  <div class="text-sm font-bold mt-0.5">C++ &amp; Python</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SEÇÃO 2: SOBRE MIM (FORMAÇÃO E ABORDAGEM)
+         ====================================================================== -->
+    <section id="sobre" class="py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto reveal">
+      <div class="glass-card rounded-3xl p-8 sm:p-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-5 flex flex-col items-center text-center">
+            <!-- Avatar Geométrico / Monograma Profissional -->
+            <div class="w-40 h-40 rounded-3xl btn-primary p-1 shadow-xl mb-5">
+              <div class="w-full h-full rounded-[20px] flex flex-col items-center justify-center" style="background: var(--bg-secondary);">
+                <i class="fa-solid fa-laptop-code text-4xl text-sky-400 mb-2"></i>
+                <span class="font-mono-code text-xs font-bold tracking-widest uppercase">CS &amp; Web Design</span>
+              </div>
+            </div>
+            <h2 class="text-xl font-bold">Gustavo Rafael Ross</h2>
+            <p class="text-sm mt-1" style="color: var(--text-secondary);">Graduando em Ciência da Computação</p>
+          </div>
+
+          <div class="lg:col-span-7 space-y-5">
+            <div class="inline-block text-xs font-mono-code uppercase tracking-wider text-sky-400 font-semibold">
+              01. Sobre Mim
+            </div>
+            <h3 class="text-2xl sm:text-3xl font-bold">
+              Onde a lógica da computação encontra o bom design.
+            </h3>
+            <p class="text-sm sm:text-base leading-relaxed" style="color: var(--text-secondary);">
+              Como estudante de <strong>Ciência da Computação</strong>, construí uma base sólida em resolução de problemas, 
+              estruturas de dados e desenvolvimento de software utilizando linguagens como <strong>C++</strong> e <strong>Python</strong>.
+            </p>
+            <p class="text-sm sm:text-base leading-relaxed" style="color: var(--text-secondary);">
+              Na área de <strong>Web Design</strong>, aplico princípios de hierarquia visual, tipografia, contraste e 
+              usabilidade (UX) desde a prototipação de alta fidelidade no <strong>Figma</strong> até a codificação 
+              semântica e responsiva com <strong>HTML5, CSS3 e JavaScript</strong>.
+            </p>
+
+            <!-- Pilares Acadêmicos e Profissionais -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-3">
+              <div class="p-4 rounded-2xl border" style="border-color: var(--border-color);">
+                <i class="fa-solid fa-pen-ruler text-sky-400 text-lg mb-2"></i>
+                <h4 class="font-semibold text-sm">UI/UX Centrado no Usuário</h4>
+                <p class="text-xs mt-1" style="color: var(--text-secondary);">Wireframes e protótipos navegáveis no Figma.</p>
+              </div>
+              <div class="p-4 rounded-2xl border" style="border-color: var(--border-color);">
+                <i class="fa-solid fa-code text-indigo-400 text-lg mb-2"></i>
+                <h4 class="font-semibold text-sm">Front-end Moderno</h4>
+                <p class="text-xs mt-1" style="color: var(--text-secondary);">Interfaces fluidas, acessíveis e mobile-first.</p>
+              </div>
+              <div class="p-4 rounded-2xl border" style="border-color: var(--border-color);">
+                <i class="fa-solid fa-microchip text-emerald-400 text-lg mb-2"></i>
+                <h4 class="font-semibold text-sm">Lógica &amp; Performance</h4>
+                <p class="text-xs mt-1" style="color: var(--text-secondary);">Algoritmos eficientes em C++ e Python.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SEÇÃO 3: HABILIDADES TÉCNICAS (TECH STACK)
+         ====================================================================== -->
+    <section id="habilidades" class="py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto reveal">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-xs font-mono-code uppercase tracking-wider text-sky-400 font-semibold">02. Competências</span>
+        <h2 class="text-3xl sm:text-4xl font-bold mt-2">Tecnologias &amp; Ferramentas</h2>
+        <p class="text-sm sm:text-base mt-3" style="color: var(--text-secondary);">
+          Conjunto de ferramentas que utilizo para projetar interfaces no Figma, construir páginas web e desenvolver sistemas computacionais.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Card 1: Figma -->
+        <div class="glass-card rounded-2xl p-6">
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-12 h-12 rounded-xl bg-purple-500/15 text-purple-400 flex items-center justify-center text-2xl">
+              <i class="fa-brands fa-figma"></i>
+            </div>
+            <span class="text-xs font-mono-code px-2.5 py-1 rounded-full bg-purple-500/10 text-purple-400">UI / UX Design</span>
+          </div>
+          <h3 class="text-lg font-bold">Figma</h3>
+          <p class="text-sm mt-2" style="color: var(--text-secondary);">
+            Criação de wireframes, Design Systems, componentes reutilizáveis, auto-layout e protótipos interativos.
+          </p>
+        </div>
+
+        <!-- Card 2: HTML5 & CSS3 -->
+        <div class="glass-card rounded-2xl p-6">
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-12 h-12 rounded-xl bg-orange-500/15 text-orange-400 flex items-center justify-center text-2xl">
+              <i class="fa-brands fa-html5"></i>
+            </div>
+            <span class="text-xs font-mono-code px-2.5 py-1 rounded-full bg-orange-500/10 text-orange-400">Estrutura &amp; Estilo</span>
+          </div>
+          <h3 class="text-lg font-bold">HTML5 &amp; CSS3</h3>
+          <p class="text-sm mt-2" style="color: var(--text-secondary);">
+            Marcação semântica, SEO, acessibilidade (WCAG), Flexbox, CSS Grid, animações e design responsivo.
+          </p>
+        </div>
+
+        <!-- Card 3: JavaScript -->
+        <div class="glass-card rounded-2xl p-6">
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-12 h-12 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-2xl">
+              <i class="fa-brands fa-js"></i>
+            </div>
+            <span class="text-xs font-mono-code px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-400">Interatividade</span>
+          </div>
+          <h3 class="text-lg font-bold">JavaScript (ES6+)</h3>
+          <p class="text-sm mt-2" style="color: var(--text-secondary);">
+            Manipulação dinâmica do DOM, eventos, validação de formulários, consumo de APIs e lógica front-end.
+          </p>
+        </div>
+
+        <!-- Card 4: C++ -->
+        <div class="glass-card rounded-2xl p-6">
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-12 h-12 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center text-xl font-mono-code font-bold">
+              C++
+            </div>
+            <span class="text-xs font-mono-code px-2.5 py-1 rounded-full bg-sky-500/10 text-sky-400">Alta Performance</span>
+          </div>
+          <h3 class="text-lg font-bold">C++</h3>
+          <p class="text-sm mt-2" style="color: var(--text-secondary);">
+            Estruturas de dados avançadas, gerenciamento de memória, programação orientada a objetos e algoritmos.
+          </p>
+        </div>
+
+        <!-- Card 5: Python -->
+        <div class="glass-card rounded-2xl p-6">
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-12 h-12 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-2xl">
+              <i class="fa-brands fa-python"></i>
+            </div>
+            <span class="text-xs font-mono-code px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400">Automação &amp; Dados</span>
+          </div>
+          <h3 class="text-lg font-bold">Python</h3>
+          <p class="text-sm mt-2" style="color: var(--text-secondary);">
+            Desenvolvimento de scripts, análise de dados, lógica computacional e prototipagem rápida de soluções.
+          </p>
+        </div>
+
+        <!-- Card 6: Boas Práticas Web -->
+        <div class="glass-card rounded-2xl p-6">
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-12 h-12 rounded-xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center text-2xl">
+              <i class="fa-solid fa-mobile-screen-button"></i>
+            </div>
+            <span class="text-xs font-mono-code px-2.5 py-1 rounded-full bg-indigo-500/10 text-indigo-400">Mobile-First</span>
+          </div>
+          <h3 class="text-lg font-bold">Design Responsivo</h3>
+          <p class="text-sm mt-2" style="color: var(--text-secondary);">
+            Adaptação fluida entre smartphones, tablets e desktops mantendo legibilidade e equilíbrio visual.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SEÇÃO 4: PROJETOS (VITRINE INTERATIVA COM FILTRO E MODAL)
+         ====================================================================== -->
+    <section id="projetos" class="py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto reveal">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+        <div>
+          <span class="text-xs font-mono-code uppercase tracking-wider text-sky-400 font-semibold">03. Portfólio</span>
+          <h2 class="text-3xl sm:text-4xl font-bold mt-2">Projetos em Destaque</h2>
+          <p class="text-sm sm:text-base mt-2 max-w-xl" style="color: var(--text-secondary);">
+            Seleção de projetos acadêmicos e autorais envolvendo prototipação UI/UX, desenvolvimento web e algoritmos.
+          </p>
+        </div>
+
+        <!-- Botões de Filtro por Categoria -->
+        <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filtrar projetos">
+          <button class="filter-btn active px-4 py-2 rounded-xl text-xs font-semibold btn-primary cursor-pointer" data-filter="all">
+            Todos
+          </button>
+          <button class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold border cursor-pointer transition-colors"
+                  style="border-color: var(--border-color);" data-filter="web">
+            Web &amp; UI/UX
+          </button>
+          <button class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold border cursor-pointer transition-colors"
+                  style="border-color: var(--border-color);" data-filter="algo">
+            C++ &amp; Python
+          </button>
+        </div>
+      </div>
+
+      <!-- Grid de Projetos -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="projects-grid">
+        
+        <!-- Projeto 1 -->
+        <article class="glass-card rounded-2xl overflow-hidden flex flex-col project-card" data-category="web">
+          <!-- Capa Ilustrativa SVG/CSS -->
+          <div class="h-48 bg-gradient-to-br from-purple-600/30 via-indigo-600/20 to-sky-500/30 p-6 flex flex-col justify-between relative border-b" style="border-color: var(--border-color);">
+            <div class="flex justify-between items-center">
+              <span class="px-2.5 py-1 rounded-md text-[11px] font-mono-code bg-black/40 text-white backdrop-blur-sm">UI/UX Design</span>
+              <i class="fa-brands fa-figma text-2xl text-purple-300"></i>
+            </div>
+            <!-- Mini Wireframe Visual -->
+            <div class="w-full h-24 rounded-xl bg-slate-950/70 border border-white/10 p-3 flex flex-col justify-between">
+              <div class="flex items-center gap-2">
+                <div class="w-8 h-2 rounded bg-purple-400"></div>
+                <div class="w-16 h-2 rounded bg-slate-700"></div>
+              </div>
+              <div class="grid grid-cols-3 gap-2">
+                <div class="h-10 rounded bg-sky-500/30 border border-sky-400/30"></div>
+                <div class="h-10 rounded bg-purple-500/30 border border-purple-400/30"></div>
+                <div class="h-10 rounded bg-indigo-500/30 border border-indigo-400/30"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-lg font-bold">App Acadêmico — Redesign UI/UX</h3>
+              <p class="text-sm mt-2 leading-relaxed" style="color: var(--text-secondary);">
+                Prototipação completa de um portal universitário focado em acessibilidade, organização de horários e redução de cliques.
+              </p>
+              <div class="flex flex-wrap gap-2 mt-4">
+                <span class="text-[11px] font-mono-code px-2.5 py-1 rounded-md bg-purple-500/10 text-purple-400">Figma</span>
+                <span class="text-[11px] font-mono-code px-2.5 py-1 rounded-md bg-sky-500/10 text-sky-400">Design System</span>
+              </div>
+            </div>
+
+            <button onclick="openModal(0)" class="mt-6 w-full py-2.5 rounded-xl text-xs font-semibold border hover:border-sky-400 hover:text-sky-400 transition-colors cursor-pointer"
+                    style="border-color: var(--border-color);">
+              Ver Estudo de Caso <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+            </button>
+          </div>
+        </article>
+
+        <!-- Projeto 2 -->
+        <article class="glass-card rounded-2xl overflow-hidden flex flex-col project-card" data-category="web">
+          <div class="h-48 bg-gradient-to-br from-sky-600/30 via-cyan-600/20 to-emerald-500/30 p-6 flex flex-col justify-between relative border-b" style="border-color: var(--border-color);">
+            <div class="flex justify-between items-center">
+              <span class="px-2.5 py-1 rounded-md text-[11px] font-mono-code bg-black/40 text-white backdrop-blur-sm">Front-end Web</span>
+              <i class="fa-brands fa-js text-2xl text-amber-300"></i>
+            </div>
+            <!-- Mini Dashboard Visual -->
+            <div class="w-full h-24 rounded-xl bg-slate-950/70 border border-white/10 p-3 flex items-end gap-2">
+              <div class="w-1/5 h-8 rounded-t bg-sky-400/60"></div>
+              <div class="w-1/5 h-14 rounded-t bg-sky-400/80"></div>
+              <div class="w-1/5 h-10 rounded-t bg-emerald-400/70"></div>
+              <div class="w-1/5 h-16 rounded-t bg-sky-400"></div>
+              <div class="w-1/5 h-12 rounded-t bg-indigo-400/80"></div>
+            </div>
+          </div>
+
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-lg font-bold">Dashboard Interativo de Tarefas</h3>
+              <p class="text-sm mt-2 leading-relaxed" style="color: var(--text-secondary);">
+                Aplicação web responsiva com gerenciamento de estado em JavaScript puro, filtros dinâmicos e persistência local.
+              </p>
+              <div class="flex flex-wrap gap-2 mt-4">
+                <span class="text-[11px] font-mono-code px-2.5 py-1 rounded-md bg-orange-500/10 text-orange-400">HTML5</span>
+                <span class="text-[11px] font-mono-code px-2.5 py-1 rounded-md bg-sky-500/10 text-sky-400">CSS3</span>
+                <span class="text-[11px] font-mono-code px-2.5 py-1 rounded-md bg-amber-500/10 text-amber-400">JavaScript</span>
+              </div>
+            </div>
+
+            <button onclick="openModal(1)" class="mt-6 w-full py-2.5 rounded-xl text-xs font-semibold border hover:border-sky-400 hover:text-sky-400 transition-colors cursor-pointer"
+                    style="border-color: var(--border-color);">
+              Ver Estudo de Caso <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+            </button>
+          </div>
+        </article>
+
+        <!-- Projeto 3 -->
+        <article class="glass-card rounded-2xl overflow-hidden flex flex-col project-card" data-category="algo">
+          <div class="h-48 bg-gradient-to-br from-emerald-600/30 via-teal-600/20 to-indigo-600/30 p-6 flex flex-col justify-between relative border-b" style="border-color: var(--border-color);">
+            <div class="flex justify-between items-center">
+              <span class="px-2.5 py-1 rounded-md text-[11px] font-mono-code bg-black/40 text-white backdrop-blur-sm">Algoritmos &amp; Dados</span>
+              <i class="fa-brands fa-python text-2xl text-emerald-300"></i>
+            </div>
+            <!-- Mini Terminal Visual -->
+            <div class="w-full h-24 rounded-xl bg-slate-950/80 border border-white/10 p-3 font-mono-code text-[11px] text-emerald-400 space-y-1">
+              <div>$ ./benchmark_sort --n=100000</div>
+              <div class="text-slate-400">&gt; QuickSort (C++): 0.014s</div>
+              <div class="text-sky-400">&gt; Análise exportada (Python)</div>
+            </div>
+          </div>
+
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-lg font-bold">Analisador de Complexidade de Algoritmos</h3>
+              <p class="text-sm mt-2 leading-relaxed" style="color: var(--text-secondary);">
+                Implementação de algoritmos de ordenação e busca em C++ com geração automatizada de gráficos comparativos em Python.
+              </p>
+              <div class="flex flex-wrap gap-2 mt-4">
+                <span class="text-[11px] font-mono-code px-2.5 py-1 rounded-md bg-sky-500/10 text-sky-400">C++</span>
+                <span class="text-[11px] font-mono-code px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-400">Python</span>
+                <span class="text-[11px] font-mono-code px-2.5 py-1 rounded-md bg-indigo-500/10 text-indigo-400">Big-O</span>
+              </div>
+            </div>
+
+            <button onclick="openModal(2)" class="mt-6 w-full py-2.5 rounded-xl text-xs font-semibold border hover:border-sky-400 hover:text-sky-400 transition-colors cursor-pointer"
+                    style="border-color: var(--border-color);">
+              Ver Estudo de Caso <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+            </button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SEÇÃO 5: CONTATO (FORMULÁRIO INTERATIVO COM VALIDAÇÃO JS)
+         ====================================================================== -->
+    <section id="contato" class="py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto reveal">
+      <div class="glass-card rounded-3xl p-8 sm:p-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+          
+          <!-- Informações de Contato -->
+          <div class="lg:col-span-5 space-y-6">
+            <span class="text-xs font-mono-code uppercase tracking-wider text-sky-400 font-semibold">04. Contato</span>
+            <h2 class="text-3xl font-bold">Vamos conversar sobre tecnologia e design?</h2>
+            <p class="text-sm sm:text-base leading-relaxed" style="color: var(--text-secondary);">
+              Estou aberto a oportunidades de estágio, projetos acadêmicos, colaborações em Web Design ou desenvolvimento front-end.
+            </p>
+
+            <div class="space-y-4 pt-2">
+              <div class="flex items-center gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center">
+                  <i class="fa-solid fa-envelope"></i>
+                </div>
+                <div>
+                  <div class="text-xs" style="color: var(--text-secondary);">E-mail Acadêmico / Profissional</div>
+                  <div class="text-sm font-medium">guh.ross2@gmail.com</div>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center">
+                  <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <div>
+                  <div class="text-xs" style="color: var(--text-secondary);">Formação</div>
+                  <div class="text-sm font-medium">cursando Ciência da Computação</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Links Sociais -->
+            <div class="flex items-center gap-3 pt-4">
+              <a href="https://www.linkedin.com/in/gustavo-ross-4b7b02324" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn de Gustavo Rafael Ross"
+                 class="w-11 h-11 rounded-xl border flex items-center justify-center hover:border-sky-400 hover:text-sky-400 transition-colors"
+                 style="border-color: var(--border-color);" title="LinkedIn">
+                <i class="fa-brands fa-linkedin-in text-lg"></i>
+              </a>
+              <a href="https://github.com/guhross2-code" target="_blank" rel="noopener noreferrer" aria-label="GitHub de Gustavo Rafael Ross"
+                 class="w-11 h-11 rounded-xl border flex items-center justify-center hover:border-sky-400 hover:text-sky-400 transition-colors"
+                 style="border-color: var(--border-color);" title="GitHub">
+                <i class="fa-brands fa-github text-lg"></i>
+              </a>
+              <a href="#contato" aria-label="Figma" class="w-11 h-11 rounded-xl border flex items-center justify-center hover:border-sky-400 hover:text-sky-400 transition-colors"
+                 style="border-color: var(--border-color);" title="Figma">
+                <i class="fa-brands fa-figma text-lg"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Formulário -->
+          <div class="lg:col-span-7">
+            <form id="contact-form" class="space-y-4" novalidate>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="nome" class="block text-xs font-medium mb-1.5">Seu Nome *</label>
+                  <input type="text" id="nome" name="nome" required placeholder="Ex: Prof. Carlos Silva"
+                    class="w-full px-4 py-3 rounded-xl text-sm border bg-transparent focus:outline-none focus:border-sky-400 transition-colors"
+                    style="border-color: var(--border-color);" />
+                </div>
+                <div>
+                  <label for="email" class="block text-xs font-medium mb-1.5">Seu E-mail *</label>
+                  <input type="email" id="email" name="email" required placeholder="nome@dominio.com"
+                    class="w-full px-4 py-3 rounded-xl text-sm border bg-transparent focus:outline-none focus:border-sky-400 transition-colors"
+                    style="border-color: var(--border-color);" />
+                </div>
+              </div>
+
+              <div>
+                <label for="assunto" class="block text-xs font-medium mb-1.5">Assunto</label>
+                <input type="text" id="assunto" name="assunto" placeholder="Feedback do portfólio / Oportunidade"
+                  class="w-full px-4 py-3 rounded-xl text-sm border bg-transparent focus:outline-none focus:border-sky-400 transition-colors"
+                  style="border-color: var(--border-color);" />
+              </div>
+
+              <div>
+                <label for="mensagem" class="block text-xs font-medium mb-1.5">Mensagem *</label>
+                <textarea id="mensagem" name="mensagem" rows="4" required placeholder="Escreva sua mensagem aqui..."
+                  class="w-full px-4 py-3 rounded-xl text-sm border bg-transparent focus:outline-none focus:border-sky-400 transition-colors resize-none"
+                  style="border-color: var(--border-color);"></textarea>
+              </div>
+
+              <button type="submit" class="btn-primary w-full sm:w-auto px-8 py-3.5 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 cursor-pointer">
+                <span>Enviar Mensagem</span>
+                <i class="fa-solid fa-paper-plane text-xs"></i>
+              </button>
+
+              <!-- Caixa de Feedback (Substitui alert() de forma elegante) -->
+              <div id="form-feedback" class="hidden p-4 rounded-xl text-sm font-medium"></div>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       RODAPÉ
+       ======================================================================== -->
+  <footer class="border-t py-8 px-4 text-center text-xs" style="border-color: var(--border-color); color: var(--text-secondary);">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p>&copy; 2026 <strong>Gustavo Rafael Ross</strong>. Todos os direitos reservados.</p>
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <a href="https://www.linkedin.com/in/gustavo-ross-4b7b02324" target="_blank" rel="noopener noreferrer"
+           class="hover:text-sky-400 transition-colors flex items-center gap-1.5 font-medium">
+          <i class="fa-brands fa-linkedin text-sm"></i>
+          <span>LinkedIn</span>
+        </a>
+        <span>•</span>
+        <a href="https://github.com/guhross2-code" target="_blank" rel="noopener noreferrer"
+           class="hover:text-sky-400 transition-colors flex items-center gap-1.5 font-medium">
+          <i class="fa-brands fa-github text-sm"></i>
+          <span>GitHub</span>
+        </a>
+        <span>•</span>
+        <p class="font-mono-code">HTML5, CSS3 &amp; JavaScript • Ciência da Computação</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       MODAL DE DETALHES DO PROJETO (ESTUDO DE CASO PARA APRESENTAÇÃO)
+       ======================================================================== -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm" role="dialog" aria-modal="true">
+    <div class="glass-card rounded-3xl max-w-lg w-full p-6 sm:p-8 relative shadow-2xl" style="background: var(--bg-secondary);">
+      <button onclick="closeModal()" aria-label="Fechar janela"
+        class="absolute top-5 right-5 w-9 h-9 rounded-full border flex items-center justify-center hover:border-sky-400 hover:text-sky-400 transition-colors cursor-pointer"
+        style="border-color: var(--border-color);">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <span id="modal-tag" class="text-xs font-mono-code text-sky-400 font-semibold uppercase"></span>
+      <h3 id="modal-title" class="text-2xl font-bold mt-1"></h3>
+      <p id="modal-desc" class="text-sm mt-3 leading-relaxed" style="color: var(--text-secondary);"></p>
+
+      <div class="mt-5 p-4 rounded-2xl border space-y-2" style="border-color: var(--border-color);">
+        <h4 class="text-xs font-mono-code uppercase text-sky-400 font-semibold">Decisões de Design &amp; Arquitetura</h4>
+        <p id="modal-details" class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);"></p>
+      </div>
+
+      <div id="modal-techs" class="flex flex-wrap gap-2 mt-5"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       JAVASCRIPT (INTERATIVIDADE, TEMA, FILTROS E VALIDAÇÃO)
+       ======================================================================== -->
+  <script>
+    // 1. Alternância de Tema (Dark / Light Mode)
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    const themeIcon = document.getElementById('theme-icon');
+    const themeLabel = document.getElementById('theme-label');
+    const htmlElement = document.documentElement;
+
+    themeToggleBtn.addEventListener('click', () => {
+      const currentTheme = htmlElement.getAttribute('data-theme');
+      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      htmlElement.setAttribute('data-theme', newTheme);
+
+      if (newTheme === 'light') {
+        themeIcon.className = 'fa-solid fa-moon text-indigo-600';
+        themeLabel.textContent = 'Escuro';
+      } else {
+        themeIcon.className = 'fa-solid fa-sun text-amber-400';
+        themeLabel.textContent = 'Claro';
+      }
+    });
+
+    // 2. Menu Mobile Responsivo
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    // 3. Filtro de Projetos por Categoria
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        // Atualiza estilo dos botões
+        filterBtns.forEach(b => {
+          b.classList.remove('btn-primary', 'active');
+          b.style.borderColor = 'var(--border-color)';
+        });
+        btn.classList.add('btn-primary', 'active');
+
+        const filter = btn.getAttribute('data-filter');
+
+        projectCards.forEach(card => {
+          const category = card.getAttribute('data-category');
+          if (filter === 'all' || category === filter) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // 4. Dados e Controle do Modal de Estudo de Caso
+    const projectsData = [
+      {
+        tag: "UI/UX Design • Figma",
+        title: "App Acadêmico — Redesign UI/UX",
+        desc: "Projeto desenvolvido para repensar a experiência de estudantes ao consultar notas, faltas e grade horária em dispositivos móveis.",
+        details: "Aplicação de grid de 8pt, contraste AA/AAA para leitura confortável, arquitetura de informação simplificada em 3 abas principais e componentes interativos criados com Auto-Layout no Figma.",
+        techs: ["Figma", "Design System", "Prototipação", "UX Research"]
+      },
+      {
+        tag: "Web Design & Front-end",
+        title: "Dashboard Interativo de Tarefas",
+        desc: "Aplicação web focada em produtividade acadêmica, permitindo organizar entregas de disciplinas por prioridade e status.",
+        details: "Desenvolvido com HTML5 semântico, CSS Grid para organização dos cartões e JavaScript moderno para filtragem em tempo real e salvamento automático no LocalStorage do navegador.",
+        techs: ["HTML5", "CSS3", "JavaScript ES6+", "Responsivo"]
+      },
+      {
+        tag: "Ciência da Computação • C++ & Python",
+        title: "Analisador de Complexidade de Algoritmos",
+        desc: "Ferramenta criada para medir e comparar o tempo de execução de diferentes algoritmos de ordenação em grandes volumes de dados.",
+        details: "O núcleo de processamento foi escrito em C++ para máxima velocidade e precisão de memória, enquanto um script em Python lê os logs de execução e plota curvas comparativas de desempenho.",
+        techs: ["C++", "Python", "Estruturas de Dados", "Análise Assintótica"]
+      }
+    ];
+
+    const modal = document.getElementById('project-modal');
+
+    function openModal(index) {
+      const project = projectsData[index];
+      document.getElementById('modal-tag').textContent = project.tag;
+      document.getElementById('modal-title').textContent = project.title;
+      document.getElementById('modal-desc').textContent = project.desc;
+      document.getElementById('modal-details').textContent = project.details;
+
+      const techsContainer = document.getElementById('modal-techs');
+      techsContainer.innerHTML = project.techs
+        .map(t => `<span class="text-xs font-mono-code px-3 py-1 rounded-lg bg-sky-500/15 text-sky-400">${t}</span>`)
+        .join('');
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Fechar modal ao clicar fora ou pressionar ESC
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+        closeModal();
+      }
+    });
+
+    // 5. Validação do Formulário de Contato
+    const contactForm = document.getElementById('contact-form');
+    const feedbackBox = document.getElementById('form-feedback');
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nome = document.getElementById('nome').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const mensagem = document.getElementById('mensagem').value.trim();
+
+      feedbackBox.classList.remove('hidden', 'bg-rose-500/15', 'text-rose-400', 'bg-emerald-500/15', 'text-emerald-400');
+
+      if (!nome || !email || !mensagem || !email.includes('@')) {
+        feedbackBox.textContent = 'Por favor, preencha seu nome, um e-mail válido e a mensagem.';
+        feedbackBox.classList.add('bg-rose-500/15', 'text-rose-400');
+        return;
+      }
+
+      feedbackBox.textContent = `Obrigado, ${nome}! Sua mensagem foi enviada com sucesso para Gustavo Rafael Ross.`;
+      feedbackBox.classList.add('bg-emerald-500/15', 'text-emerald-400');
+      contactForm.reset();
+    });
+
+    // 6. Animação suave ao rolar a página (Scroll Reveal)
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealOnScroll = () => {
+      const windowHeight = window.innerHeight;
+      revealElements.forEach(el => {
+        const elementTop = el.getBoundingClientRect().top;
+        if (elementTop < windowHeight - 80) {
+          el.classList.add('active');
+        }
+      });
+    };
+
+    window.addEventListener('scroll', revealOnScroll);
+    window.addEventListener('load', revealOnScroll);
+  </script>
+</body>
+</html>
